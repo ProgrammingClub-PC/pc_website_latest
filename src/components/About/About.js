@@ -5,24 +5,31 @@ import { FaEye, FaUsers } from "react-icons/fa";
 import icpc1 from "../../Assets/Projects/icpc1.jpg";
 import icpc2 from "../../Assets/Projects/icpc2.jpg";
 import icpc3 from "../../Assets/Projects/icpc3.jpg";
+import icpc4 from "../../Assets/Projects/icpc4.jpg";
 import "./About.css";
 
 // Data array for gallery
 const galleryData = [
   {
     id: 1,
+    image: icpc4,
+    caption: "ICPC Chennai Regionals 2026",
+    team: ["Anubhav Hajela", "Arth Kamboj", "Ritik Tayal"],
+  },
+  {
+    id: 2,
     image: icpc3,
     caption: "ICPC Amritapuri Regionals 2024",
     team: ["Aakarsh Singh", "Ayush Agrawal", "Paras Upadhayay"],
   },
   {
-    id: 2,
+    id: 3,
     image: icpc2,
     caption: "ICPC Chennai Regionals 2023",
     team: ["Satvik Maheshwari", "Utkarsh Kumar Yadav", "Shreyansh Mohan"],
   },
   {
-    id: 3,
+    id: 4,
     image: icpc1,
     caption: "ICPC Kanpur Regionals 2023",
     team: ["Kapish Upadhyay", "Shreyansh Mittal", "Utkarsh Shukla"],
@@ -31,6 +38,13 @@ const galleryData = [
 
 // Data for Timeline
 const timelineData = [
+  {
+    year: "2026",
+    title: "ICPC Chennai Regional Contest",
+    description: "Rank 33 - A remarkable milestone reflecting our growth, perseverance, and commitment to achieving excellence.",
+    team: ["Anubhav Hajela", "Arth Kamboj", "Ritik Tayal"],
+    align: "left"
+  },
   {
     year: "2025",
     title: "ICPC Kanpur Regional Contest",
@@ -81,8 +95,19 @@ function About() {
         <p className="section-subtitle">
           Driven by passion and code, here are our proudest milestones on the competitive programming stage.
         </p>
-        
+
         <Row style={{ justifyContent: "center" }}>
+          <Col md={4} className="achievement-card-col">
+            <Card className="achievement-card">
+              <Card.Body>
+                <div className="achievement-icon">🏅</div>
+                <Card.Title>ICPC Regionalist '26</Card.Title>
+                <Card.Text>
+                  Rank 33 at ICPC Chennai Regionals 2026.
+                </Card.Text>
+              </Card.Body>
+            </Card>
+          </Col>
           <Col md={4} className="achievement-card-col">
             <Card className="achievement-card">
               <Card.Body>
@@ -127,7 +152,7 @@ function About() {
         <p className="section-subtitle">
           The International Collegiate Programming Contest (ICPC) is the world's most prestigious algorithmic programming contest. This is the story of our legacy.
         </p>
-        
+
         <div className="journey-slider-container">
           <div className="journey-slider">
             {timelineData.map((item, index) => (
@@ -156,7 +181,7 @@ function About() {
         <p className="section-subtitle">
           Moments captured during our regional contests and club events.
         </p>
-        
+
         <div className="gallery-grid">
           {galleryData.map((item) => (
             <div className="gallery-item" key={item.id} onClick={() => handleShowModal(item)}>
@@ -171,7 +196,7 @@ function About() {
           ))}
         </div>
       </Container>
-      
+
       {/* --- MODAL FOR IMAGE VIEW --- */}
       {selectedImageData && (
         <Modal show={showModal} onHide={handleCloseModal} size="lg" centered className="gallery-modal">
